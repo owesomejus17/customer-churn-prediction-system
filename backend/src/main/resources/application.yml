@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: churn-backend
+
+  # --- Database (PostgreSQL) ---
+  # Override via env vars in production (12-factor). Defaults target local dev.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/churndb}
+    username: ${DB_USERNAME:churn}
+    password: ${DB_PASSWORD:churn}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # dev convenience; use Flyway/Liquibase in prod
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false         # avoid lazy-loading surprises in controllers
+    show-sql: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB       # bulk CSV upload cap
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+# --- Custom app settings ---
+app:
+  python-service:
+    base-url: ${PYTHON_SERVICE_URL:http://localhost:8000}
+    timeout-seconds: ${PYTHON_SERVICE_TIMEOUT:90}   # > Ollama timeout (60s)
+  history:
+    default-limit: 50
+
+# --- CORS (React dev server) ---
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+logging:
+  level:
+    com.portfolio.churn: INFO
+
+---
+# Local profile: use in-memory H2 so you can run the backend without Postgres.
+# Activate with:  --spring.profiles.active=local
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:churndb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true

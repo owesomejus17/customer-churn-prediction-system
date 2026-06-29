@@ -1,0 +1,19 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# --- Config / validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- ML ---
+scikit-learn==1.6.0
+pandas==2.2.3
+numpy==2.2.1
+joblib==1.4.2
+
+# --- Ollama / HTTP ---
+httpx==0.28.1
+
+# --- Testing (dev) ---
+pytest==8.3.4

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv .venv)",
+      "Bash(./.venv/Scripts/python.exe -m pip install --quiet --upgrade pip)",
+      "Bash(./.venv/Scripts/python.exe -m pip install --quiet -r requirements.txt)",
+      "Bash(./.venv/Scripts/python.exe -c \"import fastapi, sklearn, pandas, httpx, pydantic_settings; print\\('imports OK'\\); import sklearn; print\\('sklearn', sklearn.__version__\\)\")",
+      "Bash(./.venv/Scripts/python.exe \"C:/Users/ojus1/AppData/Local/Temp/claude/c--Users-ojus1-OneDrive-Desktop-Minor-Project-customer-churn-prediction-system/2113d62f-d15a-41c8-927c-028b8a2d097a/scratchpad/make_synthetic.py\" \"data/telco_churn.csv\")",
+      "Bash(./.venv/Scripts/python.exe -m app.train)",
+      "Bash(./.venv/Scripts/python.exe -m pytest -q)",
+      "Bash(java -version)",
+      "Bash(mvn -version)",
+      "Bash(mvn -q -B test)",
+      "Bash(mvn -B test)",
+      "Bash(npm --version)",
+      "Bash(npm run *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\ojus1\\.claude\\projects\\c--Users-ojus1-OneDrive-Desktop-Minor-Project\\memory"
+    ]
+  }
+}

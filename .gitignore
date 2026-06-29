@@ -1,0 +1,34 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# --- Env / secrets ---
+.env
+*.local
+
+# --- ML artifacts & data (regenerable / large) ---
+ml-service/models/*.pkl
+ml-service/models/*.json
+ml-service/data/*.csv
+!ml-service/models/.gitkeep
+!ml-service/data/.gitkeep
+
+# --- Node / frontend (Phase 3) ---
+node_modules/
+dist/
+frontend/.vite/
+
+# --- Java / backend (Phase 2) ---
+target/
+*.class
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
